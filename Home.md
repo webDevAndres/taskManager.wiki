@@ -31,6 +31,8 @@ This page will explain how the code works for this project.
 [`substring() method`](https://www.w3schools.com/jsref/jsref_substring.asp)
 [`toUpperCase`](https://www.w3schools.com/jsref/jsref_touppercase.asp)
 [`logical NOT (!)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_NOT)
+[`splice() method`](https://www.w3schools.com/jsref/jsref_splice.asp)
+[`join() method`](https://www.w3schools.com/jsref/jsref_join.asp)
 
 ***
 
@@ -49,5 +51,6 @@ The addToTaskList function adds a task to the task list. This function first get
 The clearTaskList function will clear the tasks array, localStorage item and reload the cleared list. This function just sets the length of the tasks array to 0, tasks item in localStorage to an empty string and finally calls the displayTaskList function.
 
 The deleteTask function deletes an individual task by prompting the user to choose the index of the task they want to delete. This is accomplished by getting the index the user enters and running the `parseInt method` to convert the string to a number. Then this function uses the `isNaN() method` paired with the `logical NOT (!)` to check if entered index is a number. If it is then use the `splice() method` to remove the element between the starting and ending positions, then use the `join() method` and the pipe character to convert the array into a string and updated the localStorage value with the string and re-display the updated list by calling the displayTaskList() function.
+
 
 At the bottom of the file, the window.onload function attaches the event handlers to the events.

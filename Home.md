@@ -28,11 +28,17 @@ This page will explain how the code works for this project.
 [`reverse() method`](https://www.w3schools.com/jsref/jsref_reverse.asp)
 [`map() method`](https://www.w3schools.com/jsref/jsref_map.asp)
 [`session property`](https://www.w3schools.com/jsref/prop_win_sessionstorage.asp)
+[`setItem()`](https://www.w3schools.com/jsref/met_storage_setitem.asp)
 [`substring() method`](https://www.w3schools.com/jsref/jsref_substring.asp)
 [`toUpperCase`](https://www.w3schools.com/jsref/jsref_touppercase.asp)
 [`logical NOT (!)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_NOT)
 [`splice() method`](https://www.w3schools.com/jsref/jsref_splice.asp)
 [`join() method`](https://www.w3schools.com/jsref/jsref_join.asp)
+[`filter() method`](https://www.w3schools.com/jsref/jsref_filter.asp)
+[`toLowerCase() method`](https://www.w3schools.com/jsref/jsref_tolowercase.asp)
+[`indexOf() method`](https://www.w3schools.com/jsref/jsref_indexof.asp)
+
+
 
 ***
 
@@ -51,6 +57,12 @@ The addToTaskList function adds a task to the task list. This function first get
 The clearTaskList function will clear the tasks array, localStorage item and reload the cleared list. This function just sets the length of the tasks array to 0, tasks item in localStorage to an empty string and finally calls the displayTaskList function.
 
 The deleteTask function deletes an individual task by prompting the user to choose the index of the task they want to delete. This is accomplished by getting the index the user enters and running the `parseInt method` to convert the string to a number. Then this function uses the `isNaN() method` paired with the `logical NOT (!)` to check if entered index is a number. If it is then use the `splice() method` to remove the element between the starting and ending positions, then use the `join() method` and the pipe character to convert the array into a string and updated the localStorage value with the string and re-display the updated list by calling the displayTaskList() function.
+
+The toggleSort function will control the direction of the list. This function starts by comparing the current sortDirection with with the string value "ASC". If the sortDirection is equal to "ASC" then change then return "DESC" otherwise return "ASC". This allows the user to toggle the sort direction. In the displayTaskList() function the sortDirection is used to apply the `sort()` and `reverse()` method to the tasks array to change the direction.
+
+The setName() function sets the name for the task list. This is done by prompting the user to enter a name that will be stored in variable and passed to the `sessionStorage` by using the `setItem() method`. Just like the other functions after this function has completed its purpose it will call the displayTaskList() function to re-load the list.
+
+The importantTasks() and the filterTasks() function work together to filter out tasks that contain the keyword "important!". The filterTasks() function uses the filter method of the array object to create an array filled with all array elements that pass a test through the provided function; in this case the importantTasks() function. The important tasks function takes a parameter called element. This function calls the `toLowerCase() method` then uses the `indexOf() method` to return an index containing the position of "important!" or -1 if it doesn't find "important!". Then if index is greater than -1 return true if not return false. All the elements that pass the test will be stored in the filtered variable. Then the `join() method` is used to create a string and set the string as the value of the task list.
 
 
 At the bottom of the file, the window.onload function attaches the event handlers to the events.
